@@ -46,7 +46,7 @@ def evaluar(Q, episodios):
             total += recompensa
     return total / episodios
 
-def monte_carlo(episodios, cada=10000):
+def monte_carlo(episodios, cada=10000, mostrar = True):
     Q = {}
     N = {}
     historial = []
@@ -61,7 +61,9 @@ def monte_carlo(episodios, cada=10000):
         if ep % cada == 0:
             promedio = evaluar(Q, 2000)
             historial.append((ep, promedio))
-            print("episodios: ", ep, "recompensa promedio: ", round(promedio, 2))
+            if mostrar:
+                print("episodios:", ep, " recompensa promedio:", round(promedio, 2))
+
 
     return Q, historial
 

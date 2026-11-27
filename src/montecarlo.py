@@ -13,13 +13,14 @@ def accion_greedy(Q, estado):
         return RECHAZAR
     return random.choice([RECHAZAR, ACEPTAR])
 
-def elegir_accion(Q, estado):
+def elegir_accion(Q, estado, epsilon):
     solicitud = estado[3]
     if solicitud == NINGUNA:
         return RECHAZAR
     if random.random() < EPSILON:
         return random.choice([RECHAZAR, ACEPTAR])
     return accion_greedy(Q, estado)
+
 
 def generar_episodio(Q):
     estado = estado_inicial()
@@ -30,7 +31,7 @@ def generar_episodio(Q):
         if estado[3] != NINGUNA:
             visitados.append((estado, accion))
         estado, recompensa, terminado = paso(estado, accion)
-    return visitados, recompensa #recompensa solo llega al final
+    return visitados, recompensa
 
 def evaluar(Q, episodios):
     total = 0
@@ -74,17 +75,3 @@ if __name__ == "__main__":
     print("Valor optimo segun DP: ", round(valor_dp[0][(0,0)], 2), "\n")
 
     Q, historial = monte_carlo(200000)
-
-    print("\nPolitica aprendida ante una solicitud baja")
-    print("A = aceptar, R = rechazar, ? = estado sin datos")
-    for dia in [0, 10, 20, 29]:
-        letras = ""
-        for n_bajas in range(MAX_RESERVAS + 1):
-            estado = (dia, n_bajas, 0, BAJA)
-            if (estado, ACEPTAR) not in Q and (estado, RECHAZAR) not in Q:
-                letras += "?"
-            elif accion_greedy(Q, estado) == ACEPTAR:
-                letras += "A"
-            else:
-                letras += "R"
-        print("dia", dia, ":", letras)

@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 from mdp import *
 from dp import programacion_dinamica
 from montecarlo import monte_carlo, evaluar
+import os
+os.makedirs("resultados", exist_ok=True)
 
 EPISODIOS = 200000
 CADA = 10000
@@ -36,7 +38,7 @@ plt.plot(episodios, promedios, label="Monte carlo (promedio semillas)")
 plt.axhline(optimo, color="red", linestyle="--", label="Optimo")
 plt.xlabel("Episodios entrenamiento")
 plt.ylabel("Recompensa promedio de la politica")
-plt.title("Convergencia de Monte carol hacia el optimo")
+plt.title("Convergencia de Monte carlo hacia el optimo")
 plt.legend()
 plt.savefig("resultados/convergencia.png", dpi=150)
 print("Grafico guardado en resultados")

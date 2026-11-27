@@ -48,9 +48,9 @@ def simular_politica(politica, episodios):  #ejecuta episodios siguiendo la poli
 
 def imprimir_tabla_politica(politica, solicitud, n_altas=0, dias=(0, 5, 10, 15, 20, 25, 29)):
     nombre = "BAJA" if solicitud == BAJA else "ALTA"
-    print("\nPolítica óptima ante solicitud", nombre, "con", n_altas, "reservas altas")
+    print("\nPolitica optima ante solicitud", nombre, "con", n_altas, "reservas altas")
     print("Columnas = reservas bajas. A = aceptar, R = rechazar, - = estado imposible")
-    print("día \\ reservas bajas")
+    print("dia \\ reservas bajas")
     print("    " + "".join(f"{n:>3}" for n in range(MAX_RESERVAS + 1)))
     for dia in dias:
         fila = f"{dia:>3}"
@@ -68,12 +68,12 @@ def imprimir_tabla_politica(politica, solicitud, n_altas=0, dias=(0, 5, 10, 15, 
 
 if __name__ == "__main__":
     valor, politica = programacion_dinamica()
-    print("Valor esperado óptimo (DP):", round(valor[0][(0, 0)], 2))
+    print("Valor esperado optimo:", round(valor[0][(0, 0)], 2))
 
     imprimir_tabla_politica(politica, BAJA)
     imprimir_tabla_politica(politica, ALTA)
 
     promedio = simular_politica(politica, 5000)
-    print("\nPromedio simulando la política óptima (5000 episodios):", round(promedio, 2))
+    print("\nPromedio simulando la politica optima (5000 episodios):", round(promedio, 2))
     
 

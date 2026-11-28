@@ -13,7 +13,7 @@ def accion_greedy(Q, estado):
         return RECHAZAR
     return random.choice([RECHAZAR, ACEPTAR])
 
-def elegir_accion(Q, estado, epsilon):
+def elegir_accion(Q, estado):
     solicitud = estado[3]
     if solicitud == NINGUNA:
         return RECHAZAR

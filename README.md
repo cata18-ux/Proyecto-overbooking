@@ -56,13 +56,18 @@ python experimentos/comparar_politicas.py
 
 ## Resultados principales
 
-El detalle del análisis y resultados está en el informe (`reportes/`).
+Con los parámetros por defecto:
+
+- **DP** obtiene un valor esperado óptimo de **1160,33**.
+- **Monte Carlo** (200.000 episodios, 3 semillas) alcanza **1129,16**, el **97,31 %** del óptimo.
+- Las políticas de DP y MC coinciden en el **78,3 %** de las decisiones.
+
+![Convergencia de Monte Carlo](resultados/convergencia.png)
+
+El detalle del análisis está en el informe (`informe/Informe_proyecto.pdf`) y la presentación en `presentacion/Presentacion_proyecto.pdf`.
+
 
 ## Reproducibilidad
 
 Los experimentos usan semillas fijas (`random.seed`), pero distintas versiones de Python pueden dar resultados ligeramente distintos.
 
-
-
-
-an semillas fijas (`random.seed`), pero distintas versiones de Python pueden dar resultados ligeramente distintos.
